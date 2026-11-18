@@ -24,7 +24,8 @@ globals = {
   "yield",
   "log",
   "rime_api",
-  "ReverseDb"
+  "ReverseDb",
+  "metatable"
 }
 
 ignore = {
@@ -35,4 +36,10 @@ ignore = {
   "211",
   "212",
   "631",
+}
+
+files["lua/cold_word_drop/logger.lua"] = {
+  ignore = {
+    "311",
+  },
 }

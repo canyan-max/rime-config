@@ -220,17 +220,22 @@ run_lua_lint() {
   run_lua_syntax_check
 
   require_tool luacheck
+  local luacheck_config="${LUACHECK_CONFIG}"
   local lint_output=''
   local lint_status=0
   local last_line=''
   local normalized_last_line=''
   log_step 'lua-lint checking lua/**/*.lua'
 
+  if command -v cygpath >/dev/null 2>&1; then
+    luacheck_config="$(cygpath -w "${luacheck_config}")"
+  fi
+
   set +e
   lint_output="$(
     (
       cd "${REPO_ROOT}"
-      luacheck lua --no-default-config --config "${LUACHECK_CONFIG}" --codes --ranges
+      luacheck lua --no-default-config --config "${luacheck_config}" --codes --ranges
     ) 2>&1
   )"
   lint_status=$?

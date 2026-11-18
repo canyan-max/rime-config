@@ -1,5 +1,5 @@
 -- create metatable
-orgtype = type
+local orgtype = type
 
 function type(obj)
 	local _type = orgtype(obj)
@@ -79,9 +79,9 @@ end
 table.select = table.find_all
 
 table.reduce = function(tab, func, arg)
-	local new, old = arg, arg
-	for i, v in ipairs(tab) do
-		new, old = func(v, new)
+	local new = arg
+	for _, v in ipairs(tab) do
+		new = func(v, new)
 	end
 	return new, arg
 end
@@ -125,7 +125,7 @@ end
 
 function table.len(t)
 	local leng = 0
-	for k, v in pairs(t) do
+	for _ in pairs(t) do
 		leng = leng + 1
 	end
 	return leng
