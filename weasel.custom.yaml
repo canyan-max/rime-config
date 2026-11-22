@@ -67,6 +67,8 @@ patch:
   # 作用：只在这些程序里默认英文，其它程序仍是中文默认。
   # 想在这些程序里临时打中文：按 Shift / Ctrl+Space，或 F4 方案选单切到「中」。
   # 写法说明：app_options/<程序名> 只改这一个程序，不会覆盖 base 里已有的其它程序配置。
+  app_options/elyterminal.exe:            #elyterminal
+    ascii_mode: true
   app_options/code.exe:            # VS Code
     ascii_mode: true
   app_options/zed.exe:             # Zed 编辑器（进程名是 Zed.exe，实测运行在 D:\Soft\22_Zed_App）
