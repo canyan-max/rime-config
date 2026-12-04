@@ -22,3 +22,5 @@ cn_dicts/temp.txt
 rime_console
 rime_deployer
 rime_patch
+# 本地下载的语法模型（按需下载，不纳入配置仓库）。
+/wanxiang-lts-zh-hans.gram

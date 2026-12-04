@@ -58,13 +58,29 @@
    WeaselDeployer.exe /deploy
    ```
 
-正常使用无需安装 Go、make 或运行仓库的词库构建脚本；拉取配置后执行小狼毫「重新部署」即可。已有配置更新时，运行 `git pull` 后再次重新部署。
+正常使用无需安装 Go、make 或运行仓库的词库构建脚本。首次还原或更新本仓库时，按下面的命令检查本地语法模型并重新部署。
+
+### 拉取更新并启用本地语法模型
+
+在仓库根目录用 PowerShell 7 执行，先确认 `git pull` 成功，再运行安装脚本：
+
+```powershell
+git pull --ff-only
+pwsh -File .\others\script\install-local-grammar.ps1 -Deploy
+```
+
+本仓库已启用万象简体语法模型，配置来自雾凇的 `others/recipes/grammar.recipe.yaml`，用于增强整句候选排序。模型约 391 MB，下载后在本地运行，不需要 API Key。模型本体不进入 Git，**只执行 `git pull` 不会下载模型**。脚本会下载并校验本次验证的模型大小及 SHA-256；已有相同模型时跳过下载，再重新部署。临时下载文件默认保存在 `D:\codex-temp\rime-local-grammar-install`，没有 D 盘时可用 `-TempRoot` 指定其他临时目录。
+
+脚本要求当前小狼毫用户目录就是这个仓库目录，并从运行中的 `WeaselServer.exe` 查找部署器。如果小狼毫没有启动，可通过 `-DeployerPath '实际安装目录\WeaselDeployer.exe'` 指定。已在 Weasel 0.17.0 / librime 1.13.1 上验证；其他机器需要支持 octagram 的 Rime 引擎。个人学习记录不随 Git 同步，因此初始配置和模型相同，也不保证候选排序完全一致。
+
+模型来源：[万象 LTS 发布页](https://github.com/amzxyz/rime-wanxiang-data/releases/tag/LTS)。本次模型 SHA-256：`e9ddd501b7d536bc5ea1346f8f900ae49a719a05be349e0a17cb27e717143ca5`。如果上游替换了 LTS 文件，脚本会停止安装并报告摘要不匹配，避免静默换成其他模型。
 
 中文模式下可输入 `u16max`、`i32min` 等查询 8/16/32/64 位整数边界；`us`、`ms`、`om` 分别提供 `μs`、`ms`、`Ω` 候选。资源管理器和配置中列出的开发工具默认 ASCII 模式，可按 Shift 临时切换中文。
 
 ### 不会随仓库一起还原的东西
 
 - `build/`：部署产物，重新部署即可生成。
+- `wanxiang-lts-zh-hans.gram`：本地语法模型，用上述脚本下载并校验。
 - `rime_ice.userdb/`：打字积累的学习记录与自造词（词频自适应）。想连它一起还原，就在停止 WeaselServer 后整目录拷贝。
 - `installation.yaml`、`user.yaml`：本机安装标识与构建时间戳，Rime 会重新生成。
 

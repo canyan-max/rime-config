@@ -11,6 +11,19 @@
 # 而且一眼就能看出实际生效的是什么。
 
 patch:
+  # 本地万象语法模型：按雾凇官方 grammar 配方增强整句候选排序。
+  # 模型文件放在用户目录；输入内容不发送到网络。
+  grammar:
+    language: wanxiang-lts-zh-hans
+    collocation_max_length: 6
+    collocation_min_length: 3
+    collocation_penalty: -14
+    non_collocation_penalty: -6
+    weak_collocation_penalty: -100
+    rear_penalty: -20
+  "translator/contextual_suggestions": false
+  "translator/max_homophones": 8
+
   # ─────────── 方案开关（F4 方案选单里显示的就是这几个）───────────
   # reset：切换到本方案时重置为指定状态；注释掉 reset 则沿用上次状态（切换窗口不重置）。
   "switches":

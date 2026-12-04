@@ -73,8 +73,6 @@ patch:
     ascii_mode: true
   app_options/zed.exe:             # Zed 编辑器（进程名 Zed.exe）
     ascii_mode: true
-  app_options/elyterminal.exe:     # Ely Terminal
-    ascii_mode: true
   app_options/explorer.exe:        # Windows 资源管理器：地址栏、搜索和文件重命名默认英文
     ascii_mode: true
   app_options/uv4.exe:             # Keil µVision 4
