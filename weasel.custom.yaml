@@ -41,23 +41,24 @@ patch:
   "preset_color_schemes/mint_light/hilited_comment_text_color": 0x3300FF # #FF0033 当前释义
 
   # ─────────── 行高与间距 ───────────
-  # 行高设为字号的 100%，序号、中文与释义垂直居中，避免小字号序号偏上。
+  # 行高设为字号的 100%，多行释义时序号和中文与首行对齐，便于逐行扫读。
   style/layout/linespacing: 100
-  style/layout/align_type: center
+  style/layout/align_type: top
 
   # 限制单个文本区域的宽度，长英文按完整单词换行，不截断释义。
   # 整个候选框还包括序号、中文和边距；实际像素大小随系统缩放变化。
-  # 保留默认最小宽度，避免短释义前出现大块空白。
+  # 释义贴近中文优先：按内容收缩框宽，避免最小宽度将译文列推到右侧。
+  style/layout/min_width: 10
   style/layout/max_width: 320
 
   # 高亮区域上下内边距，缩小每行留白。
   style/layout/hilite_padding_y: 2
 
-  # 候选项之间适当留白，便于区分多行释义所属的条目。
-  style/layout/candidate_spacing: 8
+  # 每页六项，行间留白收紧，降低候选框高度。
+  style/layout/candidate_spacing: 6
 
-  # 序号、候选文字和英文释义之间的横向间隔。
-  style/layout/hilite_spacing: 6
+  # 缩小序号、候选文字和英文释义之间的横向间隔，保留基本阅读空隙。
+  style/layout/hilite_spacing: 2
 
   # 候选框整体的上下内边距。
   style/layout/margin_y: 6

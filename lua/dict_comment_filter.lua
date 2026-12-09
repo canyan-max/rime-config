@@ -223,6 +223,8 @@ function M.init(env)
     env.max_defs = config:get_int(ns .. "/max_defs") or 2
     -- 最大字符长度安全兜底（默认 45 字符，0 表示不截断）
     env.max_length = config:get_int(ns .. "/max_length") or 45
+    -- 过长译文整条隐藏，保留候选和原有注释；0 表示不限制显示长度。
+    env.max_display_length = config:get_int(ns .. "/max_display_length") or 0
     -- 只限制后续完整释义的追加；第一条即使很长也不从中间截断。
     env.brief_length = config:get_int(ns .. "/brief_length") or 40
     -- 英文释义超过此字符数时智能折行一次；0 表示不主动折行。
@@ -270,6 +272,10 @@ function M.func(input, env)
         if raw_def and raw_def ~= "" then
             local brief_length = not is_e2c and env.brief_length or nil
             local formatted_def = format_by_count(raw_def, env.max_defs, env.max_length, is_e2c, brief_length)
+            if env.max_display_length > 0
+                and (utf8.len(formatted_def) or #formatted_def) > env.max_display_length then
+                formatted_def = ""
+            end
             if not is_e2c then
                 formatted_def = wrap_definition(formatted_def, env.wrap_width)
             end
